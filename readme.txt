@@ -27,7 +27,7 @@ It is a real block: you choose its place in the Site Editor, and it uses your th
 
 This plugin does not collect any data, set cookies, or connect to external services.
 
-[See the live demo](https://demo.designorbital.com/woo-plugins/delivery-dates/)
+[See the live demo](https://demo.designorbital.com/woo-plugins/delivery-dates/) or [read the guide](https://designorbital.com/wordpress-doc/how-to-use-designorbital-delivery-dates/).
 
 = Set your calendar once =
 

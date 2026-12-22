@@ -20,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function dodd_get_links() {
 	$demo = 'https://demo.designorbital.com/woo-plugins/delivery-dates/';
+	$docs = 'https://designorbital.com/wordpress-doc/how-to-use-designorbital-delivery-dates/';
 
 	/**
 	 * Filters the admin page's links.
@@ -29,17 +30,17 @@ function dodd_get_links() {
 	return (array) apply_filters(
 		'dodd_links',
 		array(
-			'docs'    => '',
+			'docs'    => $docs,
 			'preview' => $demo,
 			'contact' => 'https://designorbital.com/contact/',
 			'blocks'  => array(
 				'designorbital-delivery-dates/delivery-estimate' => array(
 					'preview' => $demo,
-					'docs'    => '',
+					'docs'    => $docs,
 				),
 				'designorbital-delivery-dates/delivery-date' => array(
 					'preview' => $demo,
-					'docs'    => '',
+					'docs'    => $docs,
 				),
 			),
 		)
