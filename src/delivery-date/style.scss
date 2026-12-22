@@ -1,0 +1,9 @@
+// Delivery Date: only the date stands out; the theme decides the rest.
+
+.wp-block-designorbital-delivery-dates-delivery-date {
+	box-sizing: border-box;
+
+	.dodd-prefix + .dodd-date {
+		font-weight: 600;
+	}
+}

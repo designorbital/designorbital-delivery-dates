@@ -1,0 +1,26 @@
+{
+	"name": "designorbital-delivery-dates",
+	"version": "1.0.0",
+	"description": "Delivery estimates for WooCommerce, as a block.",
+	"author": "DesignOrbital",
+	"license": "GPL-2.0-or-later",
+	"dependencies": {
+		"@wordpress/block-editor": "^20.2.0",
+		"@wordpress/blocks": "^17.3.0",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/core-data": "^9.3.0",
+		"@wordpress/data": "^11.3.0",
+		"@wordpress/element": "^10.3.0",
+		"@wordpress/i18n": "^7.3.0",
+		"@wordpress/icons": "^21.1.0",
+		"@wordpress/interactivity": "^8.3.0"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^37.3.0"
+	},
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules && wp-scripts build-blocks-manifest",
+		"postbuild": "node bin/add-abspath-guard.js",
+		"start": "wp-scripts start --experimental-modules"
+	}
+}

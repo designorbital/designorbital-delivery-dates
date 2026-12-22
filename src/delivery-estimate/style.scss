@@ -1,0 +1,50 @@
+// Delivery Estimate: no look of its own by default; the theme decides.
+
+.wp-block-designorbital-delivery-dates-delivery-estimate {
+	// Padding and borders stay inside the content column.
+	box-sizing: border-box;
+
+	&[hidden] {
+		display: none;
+	}
+
+	// In the editor the last block can be followed by the "Add block" button.
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child,
+	> :nth-last-child(1 of .wp-block) {
+		margin-bottom: 0;
+	}
+
+	p {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	.wp-block-icon {
+		flex-shrink: 0;
+	}
+
+	// Card: a soft outline in a tint of the text colour, so it suits light and
+	// dark themes. The block's own border, padding and colour settings win.
+	&.is-style-card {
+		padding: 1.25em;
+		border: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+		border-radius: 12px;
+	}
+
+	// Timeline: a line from each step's icon to the next one.
+	&.is-style-timeline > .wp-block-group > .wp-block-group {
+		position: relative;
+
+		&:not(:last-child)::after {
+			content: "";
+			position: absolute;
+			inset-block-start: 14px;
+			inset-inline: calc(50% + 24px) calc(-50% + 16px);
+			border-block-start: 2px solid color-mix(in srgb, currentcolor 20%, transparent);
+		}
+	}
+}

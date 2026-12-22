@@ -1,0 +1,100 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "designorbital-delivery-dates/delivery-estimate",
+  "version": "1.0.0",
+  "title": "Delivery Estimate",
+  "category": "designorbital-starter-blocks",
+  "description": "Show when an order placed now will arrive, on product pages and product cards. Stays right on cached pages.",
+  "keywords": [
+    "delivery date",
+    "shipping",
+    "woocommerce",
+    "arrives"
+  ],
+  "textdomain": "designorbital-delivery-dates",
+  "attributes": {
+    "showRange": {
+      "type": "boolean",
+      "default": true
+    },
+    "dateFormat": {
+      "type": "string",
+      "default": "M j"
+    },
+    "relativeDays": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "providesContext": {
+    "dodd/showRange": "showRange",
+    "dodd/dateFormat": "dateFormat",
+    "dodd/relativeDays": "relativeDays"
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "interactivity": true,
+    "color": {
+      "background": true,
+      "text": true,
+      "link": true
+    },
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ],
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "styles": [
+    {
+      "name": "default",
+      "label": "Default",
+      "isDefault": true
+    },
+    {
+      "name": "card",
+      "label": "Card"
+    },
+    {
+      "name": "timeline",
+      "label": "Timeline"
+    }
+  ],
+  "example": {
+    "innerBlocks": [
+      {
+        "name": "designorbital-delivery-dates/delivery-date",
+        "attributes": {
+          "prefix": "Get it"
+        }
+      }
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

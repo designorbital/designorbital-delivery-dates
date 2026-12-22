@@ -1,0 +1,431 @@
+// WooCommerce → Delivery Dates: the sidebar, then the screens.
+
+.dodd-admin-page {
+
+	#wpcontent {
+		padding-inline-start: 0;
+	}
+
+	#wpfooter {
+		display: none;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+	}
+}
+
+.dodd-app {
+	display: flex;
+	min-height: calc(100vh - 32px);
+	background: #f6f7f7;
+	font-size: 13px;
+}
+
+/* Sidebar */
+.dodd-app__sidebar {
+	position: sticky;
+	top: 32px;
+	display: flex;
+	flex: 0 0 232px;
+	flex-direction: column;
+	gap: 16px;
+	height: calc(100vh - 32px);
+	padding: 16px 12px;
+	border-inline-end: 1px solid #e0e0e0;
+	background: #fff;
+	box-sizing: border-box;
+	transition: flex-basis 0.2s;
+
+	nav {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 16px;
+		min-height: 0;
+		overflow-y: auto;
+	}
+}
+
+.dodd-app__nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.dodd-app__nav-heading {
+	margin: 0 0 4px;
+	padding: 0 10px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.dodd-app__brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	padding: 0 10px;
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.dodd-app__link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 40px;
+	padding: 0 10px;
+	border-radius: 6px;
+	color: #1e1e1e;
+	fill: currentcolor;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.15s;
+
+	svg {
+		flex-shrink: 0;
+	}
+
+	&:hover,
+	&:focus {
+		background: rgba(0, 0, 0, 0.05);
+		color: #1e1e1e;
+	}
+
+	&:focus {
+		outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: -2px;
+		box-shadow: none;
+	}
+
+	&[aria-current="page"] {
+		background: var(--wp-admin-theme-color, #3858e9);
+		color: #fff;
+	}
+}
+
+.dodd-app__collapse.components-button {
+	align-self: flex-end;
+}
+
+.dodd-app.is-collapsed {
+
+	.dodd-app__sidebar {
+		flex-basis: 68px;
+	}
+
+	.dodd-app__brand,
+	.dodd-app__nav-heading,
+	.dodd-app__link-label {
+		display: none;
+	}
+
+	.dodd-app__nav-group + .dodd-app__nav-group {
+		padding-top: 12px;
+		border-top: 1px solid #e0e0e0;
+	}
+
+	.dodd-app__collapse.components-button {
+		align-self: center;
+	}
+
+	.dodd-app__link {
+		justify-content: center;
+		padding: 0;
+	}
+}
+
+/* Screens */
+.dodd-loading {
+	padding: 24px;
+}
+
+.dodd-app__content {
+	flex: 1;
+	min-width: 0;
+	padding: 32px 40px 48px;
+	box-sizing: border-box;
+}
+
+.dodd-app__header {
+	margin-bottom: 24px;
+
+	h1 {
+		margin: 0;
+		padding: 0;
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	p {
+		margin: 6px 0 0;
+		color: #646970;
+		font-size: 14px;
+	}
+}
+
+.dodd-page {
+	display: grid;
+	grid-template-columns: minmax(0, 640px) minmax(0, 340px);
+	gap: 24px;
+	align-items: start;
+}
+
+.dodd-page__main,
+.dodd-page__side {
+	display: grid;
+	gap: 24px;
+}
+
+.dodd-page__side {
+	position: sticky;
+	top: 56px;
+}
+
+.dodd-card {
+	display: grid;
+	gap: 16px;
+	justify-items: start;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+
+	> * {
+		margin: 0;
+	}
+
+	h2 {
+		font-size: 16px;
+		line-height: 1.4;
+	}
+
+	ol {
+		margin-inline-start: 18px;
+	}
+}
+
+.dodd-card__text {
+	margin-top: -8px;
+	color: #50575e;
+}
+
+.dodd-weekdays {
+	min-width: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 8px;
+		padding: 0;
+		font-weight: 600;
+	}
+
+	> div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 20px;
+	}
+}
+
+.dodd-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 16px;
+	width: 100%;
+}
+
+.dodd-empty {
+	color: #50575e;
+}
+
+.dodd-holiday {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: flex-end;
+}
+
+.dodd-holiday__past {
+	align-self: center;
+	color: #50575e;
+}
+
+.dodd-save {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+.dodd-preview {
+	border-color: var(--wp-admin-theme-color);
+
+	> div {
+		width: 100%;
+	}
+
+	dl {
+		display: grid;
+		gap: 12px;
+		margin: 0;
+
+		> div {
+			display: flex;
+			gap: 16px;
+			justify-content: space-between;
+		}
+	}
+
+	dt {
+		color: #50575e;
+	}
+
+	dd {
+		margin: 0;
+		font-weight: 600;
+		text-align: end;
+	}
+}
+
+.dodd-preview__empty {
+	margin: 0;
+}
+
+.dodd-preview__time {
+	color: #50575e;
+	font-size: 12px;
+}
+
+@media (max-width: 1280px) {
+
+	.dodd-page {
+		grid-template-columns: minmax(0, 640px);
+	}
+
+	.dodd-page__side {
+		position: static;
+	}
+}
+
+.dodd-welcome {
+
+	h2 {
+		font-size: 18px;
+	}
+
+	p {
+		max-width: 60ch;
+		margin-top: -8px;
+		color: #646970;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+}
+
+.dodd-welcome__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+	color: #646970;
+}
+
+.dodd-columns,
+.dodd-help-cards,
+.dodd-blocks {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+	gap: 24px;
+}
+
+.dodd-columns,
+.dodd-help-cards {
+	margin-top: 24px;
+}
+
+.dodd-help-cards h2 {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+
+	svg {
+		flex-shrink: 0;
+		color: var(--wp-admin-theme-color, #3858e9);
+		fill: currentcolor;
+	}
+}
+
+.dodd-blocks .dodd-card {
+	align-content: start;
+}
+
+.dodd-block__head {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	min-height: 26px;
+
+	h2 {
+		margin: 0;
+	}
+}
+
+.dodd-block__links {
+	display: flex;
+	flex-shrink: 0;
+	gap: 4px;
+	margin: 0;
+
+	li {
+		margin: 0;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.dodd-app {
+		min-height: calc(100vh - 46px);
+	}
+
+	// Always compact here, to leave room for the content.
+	.dodd-app .dodd-app__sidebar {
+		top: 46px;
+		flex-basis: 56px;
+		height: calc(100vh - 46px);
+		padding: 12px 8px;
+	}
+
+	.dodd-app .dodd-app__brand,
+	.dodd-app .dodd-app__nav-heading,
+	.dodd-app .dodd-app__link-label,
+	.dodd-app .dodd-app__collapse {
+		display: none;
+	}
+
+	.dodd-app .dodd-app__link {
+		justify-content: center;
+		padding: 0;
+	}
+
+	.dodd-app__content {
+		padding: 20px 16px 32px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.dodd-app__sidebar,
+	.dodd-app__link {
+		transition: none;
+	}
+}
